@@ -6,7 +6,6 @@
 	createsuperuser makemigrations migrate graph-models migrations \
 	shell shellp check-django test loaddata dumpdata cria-api \
 	lint lint-fix format format-check quality \
-	requirements \
 	python python-install python-pin \
 	collectstatic deploy-check
 
@@ -58,7 +57,6 @@ help:
 	@echo "                             Define a versão do Python para o projeto"
 	@echo ""
 	@echo "Deploy:"
-	@echo "  make requirements          Gera requirements.txt"
 	@echo "  make deploy-check          Executa verificações para deploy"
 	@echo ""
 	@echo "Exemplos:"
@@ -179,9 +177,6 @@ python-pin:
 # ==============================================================================
 # Deploy
 # ==============================================================================
-
-requirements:
-	uv export --format requirements-txt --no-hashes -o requirements.txt
 
 deploy-check:
 	uv sync --locked
